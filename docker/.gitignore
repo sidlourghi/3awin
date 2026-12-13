@@ -1,0 +1,5 @@
+.env
+volumes/db/data/*
+!volumes/db/data/.gitkeep
+volumes/storage/*
+!volumes/storage/.gitkeep
