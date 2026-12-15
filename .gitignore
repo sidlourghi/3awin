@@ -37,3 +37,8 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+# Claude Code
+.claude/
+.claude.json
+CLAUDE.md
+**/CLAUDE.md
