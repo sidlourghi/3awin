@@ -1,4 +1,4 @@
-// Working name only — see CLAUDE.md ("Tadamon (placeholder)").
+// Working name only ("Tadamon (placeholder)").
 export const siteName = "تضامن";
 
 export const donationLimits = {
