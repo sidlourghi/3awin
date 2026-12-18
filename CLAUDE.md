@@ -1,7 +1,7 @@
 # CLAUDE.md: Algerian Charity Crowdfunding Platform
 
 Charity-only crowdfunding for Algeria and its diaspora. **Registered associations** collect donations into **their own accounts**. The platform verifies, publishes and records, and **never holds money**.
-Working name: "Tadamon" (placeholder, set in `src/config/site.ts`).
+Official name: **3AWIN** (formerly "Tadamon", renamed December 2026 — see `docs/decisions/0003-rename-to-3awin.md`), set in `src/config/site.ts`.
 
 This file is short on purpose. Details live in `docs/`. **Read the doc for an area before working on it.**
 
