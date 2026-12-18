@@ -12,7 +12,8 @@
     "db:up": "docker compose -f docker/docker-compose.yml --env-file docker/.env up -d",
     "db:down": "docker compose -f docker/docker-compose.yml --env-file docker/.env down",
     "db:migrate": "bash scripts/db-migrate.sh",
-    "db:test": "bash scripts/db-test.sh"
+    "db:test": "bash scripts/db-test.sh",
+    "test": "vitest run"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -30,6 +31,8 @@
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.6.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }
