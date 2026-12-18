@@ -12,3 +12,4 @@ Answered by a lawyer or authority, **not in code**. Fill in the answer, the sour
 | 6 | New associations law (2026–27 session): adopted? What changes for funding? | | |
 | 7 | Can the company invoice associations for software (subscriptions) under this model? | | |
 | 8 | Can a patient's case be published (even with consent)? Any medical-ethics rule? | | |
+| 9 | `src/config/wilayas.ts` codes 59-69 (new wilayas from Loi 26-06 / Decree 26-206) are built from secondary sources (news coverage citing the decree + a JO transcription on GitHub), not the primary Journal Officiel text. Please confirm names, Arabic spelling and numbering against the gazette. | | |

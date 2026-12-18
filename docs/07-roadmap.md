@@ -7,7 +7,7 @@ Do the **next unchecked task**. Each task is done only when its acceptance check
 - [ ] Self-hosted Supabase in `docker/` + `npm run db:up`; `.env.example`. **Check:** Studio opens locally.
 - [ ] Apply `0001_init.sql`; wire `npm run db:test` to run `supabase/tests/10_rls_and_guards.sql` on the dev DB. **Check:** "ALL TESTS PASSED".
 - [x] Design tokens + fonts + grid background + `Button`, `Input`, `Badge`, `DualProgress`. **Check:** `/dev/ui` page shows all components in ar and fr, light and dark.
-- [ ] `config/wilayas.ts` (69, from the official text), `categories.ts`, `site.ts` (limits). **Check:** unit test: 69 unique codes.
+- [x] `config/wilayas.ts` (69, from the official text), `categories.ts`, `site.ts` (limits). **Check:** unit test: 69 unique codes. ⚠️ codes 59-69 sourced from secondary coverage of Decree 26-206, not the primary Journal Officiel text — see `docs/open-questions.md` #9.
 
 ## Phase 1 · Auth and profiles
 - [ ] Email sign-up/login + phone OTP (SMS mocked in dev). **Check:** e2e sign-up in ar.
