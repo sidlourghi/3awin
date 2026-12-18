@@ -1,5 +1,5 @@
-// Working name only — see CLAUDE.md ("Tadamon (placeholder)").
-export const siteName = "تضامن";
+// Official platform name — see docs/decisions/0003-rename-to-3awin.md.
+export const siteName = "3AWIN";
 
 export const donationLimits = {
   // Must stay >= the DB check (amount_dzd >= 100) in supabase/migrations/0001_init.sql.

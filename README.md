@@ -1,4 +1,4 @@
-# Tadamon project kit
+# 3AWIN project kit
 
 Drop these files into an empty project folder, then open Claude Code there and type `/next`.
 
