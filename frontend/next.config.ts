@@ -8,6 +8,7 @@ const backend = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
 const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
+  output: "standalone",
   poweredByHeader: false,
   skipTrailingSlashRedirect: true, // Django API URLs end with "/"; Next must not strip it (redirect loop)
   // Same-origin API: the browser only talks to Next; Django sees the real Origin for CSRF.

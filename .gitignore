@@ -54,3 +54,5 @@ frontend/.next/
 frontend/playwright-report/
 frontend/test-results/
 frontend/e2e/.tmp/
+backend/staticfiles/
+deploy/.env

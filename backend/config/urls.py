@@ -1,8 +1,15 @@
 from django.contrib import admin
 from django.urls import include, path
+
+from . import health
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+handler404 = "config.health.json_404"
+handler500 = "config.health.json_500"
+
 urlpatterns = [
+    path("healthz", health.healthz),
+    path("readyz", health.readyz),
     path("admin/", admin.site.urls),
     path("api/v1/", include("apps.accounts.urls")),
     path("api/v1/", include("apps.campaigns.urls")),
