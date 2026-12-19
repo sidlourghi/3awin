@@ -30,6 +30,10 @@ class RegisterView(APIView):
         s = RegisterSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         user = s.save()
+        from apps.privacy.models import TERMS_VERSION
+        from apps.privacy.services import record_consent
+        record_consent(user, "terms", True, TERMS_VERSION)
+        record_consent(user, "marketing", bool(s.validated_data.get("marketing_opt_in")), "marketing-draft-0.1")
         emailflows.send_verification_email(user)
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         return Response(MeSerializer(user).data, status=status.HTTP_201_CREATED)

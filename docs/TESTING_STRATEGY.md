@@ -19,6 +19,10 @@ Run: `cd backend; .\.venv\Scripts\python -m pytest` (settings `config.settings_t
 
 Last result: **SQLite 69 passed, 2 skipped; PostgreSQL 16.2 71 passed, 0 skipped** (2026-12-19), including two real multi-threaded tests (8 concurrent initiations with one idempotency key -> 1 row; 8 concurrent confirmations -> counted once).
 
+## End-to-end (Playwright)
+`cd frontend; npm run e2e` starts Django (throwaway SQLite + file mail backend, port 8100) and Next dev (3100). 21 journeys: registration, email verification, login/logout, password reset, campaign creation, evidence upload (incl. rejected file), submission, owner/other-user/anonymous authorization, moderator approve/reject/request changes, self-review blocked, sandbox contribution + receipt + history + totals, idempotency, failed/cancelled not counted, cookie consent, privacy settings/export/requests, legal pages ar/fr/en, mobile nav + RTL, keyboard. Last run: 21 passed.
+Other frontend checks: `npm run typecheck`, `npm run lint`, `npm test` (vitest), `npm run build`.
+
 ## Running against PostgreSQL
 ```powershell
 $env:DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/DBNAME"   # role needs CREATEDB (pytest creates test_DBNAME)

@@ -235,7 +235,19 @@
     "none": "Aucune demande.",
     "deleteWarn": "Les demandes de suppression sont examinées par l'équipe ; certaines données (p. ex. journaux d'audit) peuvent être conservées. Les durées légales sont en attente de validation.",
     "cookiePrefs": "Préférences cookies",
-    "login": "Connectez-vous pour gérer vos demandes. Les préférences cookies sont ci-dessous."
+    "login": "Connectez-vous pour gérer vos demandes. Les préférences cookies sont ci-dessous.",
+    "profile": "Profil (corriger vos informations)",
+    "name": "Nom complet",
+    "lang": "Langue préférée",
+    "export": "Télécharger mes données (JSON)",
+    "saved": "Enregistré.",
+    "status": "Statut",
+    "openCookie": "Modifier mes choix de cookies",
+    "confirmDelete": "Demander la suppression de votre compte ? L'équipe l'examinera.",
+    "req_open": "Ouverte",
+    "req_in_progress": "En cours",
+    "req_completed": "Terminée",
+    "req_rejected": "Refusée"
   },
   "cookie": {
     "title": "Cookies",
@@ -276,7 +288,9 @@
   },
   "legal": {
     "back": "Toutes les pages juridiques",
-    "version": "Version 0.1 (brouillon) · Date d'effet : [EFFECTIVE_DATE]"
+    "version": "Version 0.1 (brouillon) · Date d'effet : [EFFECTIVE_DATE]",
+    "reviewNote": "Les questions juridiques ouvertes sont suivies dans docs/LEGAL_COMPLIANCE_RESEARCH.md et docs/legal/legal-review-checklist.md.",
+    "index": "Informations légales"
   },
   "notfound": {
     "title": "Page introuvable"

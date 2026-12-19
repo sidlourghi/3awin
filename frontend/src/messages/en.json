@@ -235,7 +235,19 @@
     "none": "No requests yet.",
     "deleteWarn": "Deletion requests are reviewed by staff; records we must keep (for example audit logs) may be retained. Legal retention periods are pending legal review.",
     "cookiePrefs": "Cookie preferences",
-    "login": "Log in to manage data requests. Cookie preferences are available below."
+    "login": "Log in to manage data requests. Cookie preferences are available below.",
+    "profile": "Profile (correct your details)",
+    "name": "Full name",
+    "lang": "Preferred language",
+    "export": "Download my data (JSON)",
+    "saved": "Saved.",
+    "status": "Status",
+    "openCookie": "Change cookie choices",
+    "confirmDelete": "Request deletion of your account? Staff will review it.",
+    "req_open": "Open",
+    "req_in_progress": "In progress",
+    "req_completed": "Completed",
+    "req_rejected": "Rejected"
   },
   "cookie": {
     "title": "Cookies",
@@ -276,7 +288,9 @@
   },
   "legal": {
     "back": "All legal pages",
-    "version": "Version 0.1 (draft) · Effective date: [EFFECTIVE_DATE]"
+    "version": "Version 0.1 (draft) · Effective date: [EFFECTIVE_DATE]",
+    "reviewNote": "Open legal questions for counsel are tracked in docs/LEGAL_COMPLIANCE_RESEARCH.md and docs/legal/legal-review-checklist.md.",
+    "index": "Legal information"
   },
   "notfound": {
     "title": "Page not found"

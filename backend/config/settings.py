@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "apps.campaigns",
     "apps.verification",
     "apps.contributions",
+    "apps.privacy",
 ]
 
 MIDDLEWARE = [
@@ -104,6 +105,8 @@ REST_FRAMEWORK = {
         "password_reset": "5/hour",
         "upload": "30/hour",
         "contribution": "30/hour",
+        "consent": "60/hour",
+        "privacy_request": "10/hour",
     },
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 12,
