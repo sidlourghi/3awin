@@ -42,7 +42,7 @@ def test_full_happy_path_and_audit(api, owner, moderator, make_campaign):
     assert pub["verification_checks"] == ["identity document reviewed"]
     assert "owner" not in pub and "reviews" not in pub
     assert pub["simulation_notice"] == "Simulation — no real money"
-    assert pub["raised_amount"] == 0
+    assert pub["raised_amount"] == "0.00"
     login(api, owner)
     assert api.post(f"{BASE}/me/campaigns/{c.public_id}/launch/").json()["status"] == "active"
     actions = set(AuditLog.objects.values_list("action", flat=True))

@@ -13,6 +13,8 @@ Run: `cd backend; .\.venv\Scripts\python -m pytest` (settings `config.settings_t
 | Role escalation blocked | `test_cannot_self_assign_role`, `test_owner_cannot_set_status_via_api` | ✅ |
 | Sandbox marked simulated | `test_full_happy_path_and_audit` (public notice) | 🟡 partial (no contributions yet) |
 | Users cannot access other users' private documents; sensitive docs stay private; document access audited | `test_documents.py` (other user 404, anonymous denied, audited downloads, not in public API) | ✅ |
+| Sandbox simulated; no real money; duplicate confirmations do not duplicate; totals from valid server records; owners cannot alter payment records | `test_contributions.py` | ✅ (SQLite) |
+| Concurrency (threads) | `test_concurrent_*` | ⏭ skipped on SQLite; runs only on PostgreSQL |
 | Duplicate payments, totals, owners vs payment records, cookie consent, legal pages, privacy requests, a11y, business placeholders | — | ⬜ not implemented |
 
 Last result: 37 passed (SQLite). Frontend vitest and Playwright not yet run for this branch.

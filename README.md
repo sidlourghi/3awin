@@ -7,7 +7,8 @@ Creator and owner: **SidLourghi**.
 Early development. **Sandbox only — no real money is collected, and no payment provider is integrated.**
 Implemented and tested (backend): custom user model, session auth, campaign lifecycle with server-side state machine, moderation review with audit log, public campaign API, rate limiting, OpenAPI docs.
 Also implemented: email verification, password reset, private evidence upload/download (owner or moderator only, audited). Submission requires a verified email and at least one document.
-Not yet implemented: sandbox contributions, dashboards, legal pages, frontend integration with the API, Playwright E2E.
+Sandbox contributions (simulation only, idempotent, server-side totals) are implemented: see `docs/API_DOCUMENTATION.md`. **No real payment provider exists and none can be enabled.**
+Not yet implemented: dashboards, legal pages, frontend integration with the API, Playwright E2E.
 Legal documents and compliance research are **drafts requiring review by qualified Algerian counsel**. Nothing here is a compliance claim.
 
 ## Layout

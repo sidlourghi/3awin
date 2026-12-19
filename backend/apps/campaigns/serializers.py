@@ -36,14 +36,27 @@ class CampaignPublicSerializer(serializers.ModelSerializer):
     class Meta:
         model = Campaign
         fields = ["public_id", "title", "summary", "description", "category", "wilaya_code", "goal_amount",
-                  "currency", "status", "verification_checks", "raised_amount", "simulation_notice"]
+                  "currency", "status", "verification_checks", "raised_amount", "contribution_count", "raised_label", "simulation_notice"]
 
     def get_verification_checks(self, obj):
         last = obj.reviews.filter(decision="approve").first()
         return last.checks_performed if last else []
 
+    contribution_count = serializers.SerializerMethodField()
+    raised_label = serializers.SerializerMethodField()
+
+    def _totals(self, obj):
+        from apps.contributions.services import campaign_totals
+        return campaign_totals(obj)
+
     def get_raised_amount(self, obj):
-        return 0  # Real totals are computed server-side from valid contribution records (Phase 6).
+        return str(self._totals(obj)["amount"])  # simulated total, Decimal string
+
+    def get_contribution_count(self, obj):
+        return self._totals(obj)["count"]
+
+    def get_raised_label(self, obj):
+        return "Simulation — no real money"
 
     def get_simulation_notice(self, obj):
         return "Simulation — no real money"
