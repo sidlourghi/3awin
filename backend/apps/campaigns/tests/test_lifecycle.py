@@ -4,7 +4,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from apps.audit.models import AuditLog
 from apps.campaigns import services
 from apps.campaigns.models import Status
-from conftest import login
+from conftest import add_doc, login
 
 BASE = "/api/v1"
 CHECKS = {"checks_performed": ["identity document reviewed"], "notes": "ok"}
@@ -32,6 +32,7 @@ def test_owner_cannot_set_status_via_api(api, owner):
 
 def test_full_happy_path_and_audit(api, owner, moderator, make_campaign):
     c = make_campaign(owner)
+    add_doc(c)
     login(api, owner)
     assert api.post(f"{BASE}/me/campaigns/{c.public_id}/submit/").json()["status"] == "pending_review"
     login(api, moderator)
@@ -97,6 +98,7 @@ def test_business_requires_no_equity_ack(owner, make_campaign):
         services.submit(c, owner)
     c.no_equity_acknowledged = True
     c.save()
+    add_doc(c)
     assert services.submit(c, owner).status == Status.PENDING_REVIEW
 
 
@@ -109,6 +111,7 @@ def test_needs_changes_loop_and_edit_lock(api, owner, moderator, make_campaign):
     assert r.json()["status"] == "needs_changes"
     login(api, owner)
     assert api.patch(f"{BASE}/me/campaigns/{c.public_id}/", {"title": "new"}, format="json").status_code == 200
+    add_doc(c)
     assert api.post(f"{BASE}/me/campaigns/{c.public_id}/submit/").json()["status"] == "pending_review"
 
 

@@ -7,6 +7,11 @@ from rest_framework.views import APIView
 
 from apps.audit.models import record
 
+from django.contrib.auth import password_validation
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework.exceptions import ValidationError
+
+from . import emailflows
 from .serializers import LoginSerializer, MeSerializer, RegisterSerializer
 
 
@@ -25,6 +30,7 @@ class RegisterView(APIView):
         s = RegisterSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         user = s.save()
+        emailflows.send_verification_email(user)
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         return Response(MeSerializer(user).data, status=status.HTTP_201_CREATED)
 
@@ -65,3 +71,56 @@ class DeletionRequestView(APIView):
         request.user.save(update_fields=["deletion_requested_at"])
         record(request.user, "account.deletion_requested", request.user)
         return Response(status=status.HTTP_202_ACCEPTED)
+
+
+class VerifyEmailRequestView(APIView):
+    throttle_scope = "email"
+
+    def post(self, request):
+        if not request.user.email_verified:
+            emailflows.send_verification_email(request.user)
+        return Response(status=status.HTTP_202_ACCEPTED)
+
+
+class VerifyEmailConfirmView(APIView):
+    permission_classes = [permissions.AllowAny]
+    throttle_scope = "email"
+
+    def post(self, request):
+        try:
+            user = emailflows.confirm_verify_token(str(request.data.get("token", "")))
+        except ValueError:
+            raise ValidationError({"token": "Invalid or expired link."})
+        record(user, "account.email_verified", user)
+        return Response({"email_verified": True})
+
+
+class PasswordResetRequestView(APIView):
+    permission_classes = [permissions.AllowAny]
+    throttle_scope = "password_reset"
+
+    def post(self, request):
+        email = str(request.data.get("email", "")).strip()
+        if email:
+            emailflows.send_password_reset(email)
+        return Response(status=status.HTTP_202_ACCEPTED)  # same answer whether or not the account exists
+
+
+class PasswordResetConfirmView(APIView):
+    permission_classes = [permissions.AllowAny]
+    throttle_scope = "password_reset"
+
+    def post(self, request):
+        try:
+            user = emailflows.get_user_for_reset(str(request.data.get("uid", "")), str(request.data.get("token", "")))
+        except ValueError:
+            raise ValidationError({"token": "Invalid or expired link."})
+        password = str(request.data.get("new_password", ""))
+        try:
+            password_validation.validate_password(password, user)
+        except DjangoValidationError as e:
+            raise ValidationError({"new_password": e.messages})
+        user.set_password(password)
+        user.save(update_fields=["password"])
+        record(user, "account.password_reset", user)
+        return Response({"ok": True})

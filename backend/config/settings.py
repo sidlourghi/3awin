@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.accounts",
     "apps.campaigns",
+    "apps.verification",
 ]
 
 MIDDLEWARE = [
@@ -97,6 +98,9 @@ REST_FRAMEWORK = {
         "register": "5/min",
         "campaign_write": "60/hour",
         "report": "10/hour",
+        "email": "10/hour",
+        "password_reset": "5/hour",
+        "upload": "30/hour",
     },
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 12,
@@ -117,3 +121,12 @@ X_FRAME_OPTIONS = "DENY"
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SECURE_HSTS_SECONDS = 31536000
+
+FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@localhost")
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+
+# Private evidence lives outside any URL-served directory; access only via authorised endpoints.
+PRIVATE_MEDIA_ROOT = env("PRIVATE_MEDIA_ROOT", default=str(BASE_DIR / "private_media"))
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024

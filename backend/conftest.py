@@ -11,7 +11,7 @@ def api(db):
 
 
 def make_user(email, role=Role.USER):
-    return User.objects.create_user(email=email, password="Str0ng-pass-phrase!", role=role)
+    return User.objects.create_user(email=email, password="Str0ng-pass-phrase!", role=role, email_verified=True)
 
 
 @pytest.fixture
@@ -36,6 +36,22 @@ def make_campaign(db):
         data.update(kw)
         return Campaign.objects.create(owner=owner, category=Category.objects.get(slug=category), **data)
     return _make
+
+
+@pytest.fixture(autouse=True)
+def _private_media(settings, tmp_path):
+    settings.PRIVATE_MEDIA_ROOT = str(tmp_path / "private")
+    settings.EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+
+
+def add_doc(campaign, doc_type="identity"):
+    from django.core.files.base import ContentFile
+    from apps.verification.models import CampaignDocument
+    d = CampaignDocument(campaign=campaign, doc_type=doc_type, extension=".pdf", content_type="application/pdf",
+                         size=8, sha256="0" * 64)
+    d.file.save("x", ContentFile(b"%PDF-1.4 x"), save=False)
+    d.save()
+    return d
 
 
 def login(client, user):

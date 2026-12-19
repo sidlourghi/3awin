@@ -21,7 +21,11 @@ def _require_owner(actor, campaign):
         raise PermissionDenied("Only the campaign owner can do this.")
 
 
-def _check_complete(campaign):
+def _check_complete(campaign, owner):
+    if not owner.email_verified:
+        raise ValidationError("Verify your email before submitting a campaign.")
+    if not campaign.documents.exists():
+        raise ValidationError("Upload at least one evidence document before submitting.")
     category = campaign.category
     if category.requires_no_equity_notice and not campaign.no_equity_acknowledged:
         raise ValidationError("Business campaigns must acknowledge that contributions grant no ownership or return.")
@@ -33,7 +37,7 @@ def submit(campaign: Campaign, actor) -> Campaign:
     _require_owner(actor, campaign)
     if campaign.status not in OWNER_EDITABLE:
         raise ValidationError(f"Cannot submit a campaign in status '{campaign.status}'.")
-    _check_complete(campaign)
+    _check_complete(campaign, actor)
     campaign.status = Status.PENDING_REVIEW
     campaign.submitted_at = timezone.now()
     campaign.save(update_fields=["status", "submitted_at", "updated_at"])
