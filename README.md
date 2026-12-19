@@ -1,10 +1,27 @@
-# 3AWIN project kit
+# 3AWIN (عاون)
 
-Drop these files into an empty project folder, then open Claude Code there and type `/next`.
+Donation-based crowdfunding platform for Algeria — "Together, We Make a Difference."
+Creator and owner: **SidLourghi**.
 
-- `CLAUDE.md`: short rules Claude reads every session
-- `docs/`: details (legal, architecture, payments, design, security, verification SOP, roadmap, testing, i18n, ADRs, open legal questions)
-- `supabase/migrations/0001_init.sql`: full schema with RLS, guards and audit (tested: 35/35 checks pass on PostgreSQL 16)
-- `supabase/tests/`: SQL tests; `00_supabase_shim.sql` is for plain Postgres only
-- `.claude/commands/`: /next, /guardrails, /review, /rtl-check, /migration
-- `scripts/test-db.sh`: run the DB tests on a throwaway Postgres database
+## Honest status
+Early development. **Sandbox only — no real money is collected, and no payment provider is integrated.**
+Implemented and tested (backend): custom user model, session auth, campaign lifecycle with server-side state machine, moderation review with audit log, public campaign API, rate limiting, OpenAPI docs.
+Not yet implemented: email verification, password reset, private document upload, sandbox contributions, dashboards, legal pages, frontend integration with the API, Playwright E2E.
+Legal documents and compliance research are **drafts requiring review by qualified Algerian counsel**. Nothing here is a compliance claim.
+
+## Layout
+- `backend/` — Django + DRF (`/api/v1/`), PostgreSQL target (SQLite fallback for local tests only)
+- `src/` — existing Next.js frontend (to move to `frontend/`); `supabase/` and `docker/` are a superseded prototype (see `docs/audits/CLEANUP_REPORT.md`)
+- `docs/` — architecture, security, testing, roadmap, decisions, audits
+
+## Backend quick start
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env   # then edit
+.\.venv\Scripts\python manage.py migrate
+.\.venv\Scripts\python manage.py runserver
+.\.venv\Scripts\python -m pytest
+```
+API docs: `/api/v1/docs/`.
