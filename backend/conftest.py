@@ -34,7 +34,7 @@ def make_campaign(db):
     def _make(owner, category="healthcare", **kw):
         data = dict(title="Test campaign", summary="s", description="d", wilaya_code=16, goal_amount=50000)
         data.update(kw)
-        return Campaign.objects.create(owner=owner, category=Category.objects.get(slug=category), **data)
+        return Campaign.objects.create(owner=owner, category=Category.objects.get_or_create(slug=category, defaults=dict(name_ar=category, name_fr=category, name_en=category, requires_no_equity_notice=category == 'business'))[0], **data)
     return _make
 
 

@@ -17,4 +17,13 @@ Run: `cd backend; .\.venv\Scripts\python -m pytest` (settings `config.settings_t
 | Concurrency (threads) | `test_concurrent_*` | ⏭ skipped on SQLite; runs only on PostgreSQL |
 | Duplicate payments, totals, owners vs payment records, cookie consent, legal pages, privacy requests, a11y, business placeholders | — | ⬜ not implemented |
 
-Last result: 37 passed (SQLite). Frontend vitest and Playwright not yet run for this branch.
+Last result: **SQLite 69 passed, 2 skipped; PostgreSQL 16.2 71 passed, 0 skipped** (2026-12-19), including two real multi-threaded tests (8 concurrent initiations with one idempotency key -> 1 row; 8 concurrent confirmations -> counted once).
+
+## Running against PostgreSQL
+```powershell
+$env:DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/DBNAME"   # role needs CREATEDB (pytest creates test_DBNAME)
+$env:TEST_USE_ENV_DB = "1"
+.\.venv\Scripts\python -m pytest
+```
+Without `TEST_USE_ENV_DB=1`, tests ignore `DATABASE_URL` and use SQLite. This run used the throwaway embedded server from the `pgserver` pip package (not a project dependency; its Windows build lacks time-zone data, which had to be copied in from the `tzdata` package). A normal PostgreSQL install needs no workaround. Staging/production PostgreSQL (managed instance, backups, TLS) is still to be provisioned by the owner.
+. Frontend vitest and Playwright not yet run for this branch.
