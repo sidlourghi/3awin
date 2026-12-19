@@ -100,4 +100,6 @@ def review(campaign: Campaign, actor, decision: str, notes: str, checks_performe
     campaign.status = target
     campaign.save(update_fields=["status", "updated_at"])
     record(actor, f"campaign.{decision}", campaign, checks=checks)
+    from apps.engagement.notify import notify
+    notify(campaign.owner, f"campaign_{decision}", campaign, notes.strip()[:300])
     return campaign

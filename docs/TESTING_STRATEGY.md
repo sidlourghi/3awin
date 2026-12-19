@@ -17,10 +17,10 @@ Run: `cd backend; .\.venv\Scripts\python -m pytest` (settings `config.settings_t
 | Concurrency (threads) | `test_concurrent_*` | ⏭ skipped on SQLite; runs only on PostgreSQL |
 | Duplicate payments, totals, owners vs payment records, cookie consent, legal pages, privacy requests, a11y, business placeholders | — | ⬜ not implemented |
 
-Last result: **SQLite 69 passed, 2 skipped; PostgreSQL 16.2 71 passed, 0 skipped** (2026-12-19), including two real multi-threaded tests (8 concurrent initiations with one idempotency key -> 1 row; 8 concurrent confirmations -> counted once).
+Last result (2026-12-19): **SQLite 92 passed, 2 skipped; PostgreSQL 16.2 94 passed, 0 skipped**, including two real multi-threaded tests (8 concurrent initiations with one idempotency key -> 1 row; 8 concurrent confirmations -> counted once).
 
 ## End-to-end (Playwright)
-`cd frontend; npm run e2e` starts Django (throwaway SQLite + file mail backend, port 8100) and Next dev (3100). 21 journeys: registration, email verification, login/logout, password reset, campaign creation, evidence upload (incl. rejected file), submission, owner/other-user/anonymous authorization, moderator approve/reject/request changes, self-review blocked, sandbox contribution + receipt + history + totals, idempotency, failed/cancelled not counted, cookie consent, privacy settings/export/requests, legal pages ar/fr/en, mobile nav + RTL, keyboard. Last run: 21 passed.
+`cd frontend; npm run e2e` starts Django (throwaway SQLite + file mail backend, port 8100) and Next dev (3100). 21 journeys: registration, email verification, login/logout, password reset, campaign creation, evidence upload (incl. rejected file), submission, owner/other-user/anonymous authorization, moderator approve/reject/request changes, self-review blocked, sandbox contribution + receipt + history + totals, idempotency, failed/cancelled not counted, cookie consent, privacy settings/export/requests, legal pages ar/fr/en, mobile nav + RTL, keyboard. Last run: **36 passed** (35 desktop + 1 mobile), including 13 axe-core WCAG 2.0/2.1/2.2 A/AA scans (no serious/critical violations on 12 pages in ar/fr/en + the cookie banner) and updates/notifications/reports. Axe finds only part of the accessibility issues; manual screen-reader testing has NOT been done.
 Other frontend checks: `npm run typecheck`, `npm run lint`, `npm test` (vitest), `npm run build`.
 
 ## Running against PostgreSQL

@@ -16,6 +16,10 @@ Moderator: `GET moderation/campaigns/`, `POST moderation/campaigns/{id}/approve|
 ## Privacy
 `POST privacy/cookie-consent/` (anonymous; stores purpose/choice/version only) · `GET/PATCH me/privacy/` (`marketing_opt_in`) · `GET/POST me/privacy/requests/` (`type`: access|correction|deletion; one open request per type) · `GET me/privacy/export/` (JSON of the caller's own data). Staff process requests in Django admin (audited). Profile correction: `PATCH auth/me/`.
 
+## Engagement
+`GET campaigns/{id}/updates/` (public) · `POST me/campaigns/{id}/updates/` (owner, live campaigns only; notifies contributors with succeeded contributions) · `GET me/notifications/` (`unread`, `results`) · `POST me/notifications/` (mark all read) · `POST campaigns/{id}/report/` (reason fraud|false_info|illegal|copyright|other; one open report per user+campaign; reporter identity never public) · `GET moderation/reports/?status=open|actioned|dismissed|all` · `POST moderation/reports/{id}/resolve/` (`status`, `note`; audited).
+Health: `GET /healthz`, `GET /readyz` (outside `/api/v1`).
+
 ## Sandbox contributions — **Simulation — no real money**
 All responses carry `simulation_notice: "Simulation — no real money"`; `is_simulation` is always `true`.
 

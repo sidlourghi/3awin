@@ -1,25 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { MOD, createSubmittedCampaign, login, logout, register, uniqueEmail, verifyEmail } from "./helpers";
-
-async function activeCampaign(page: import("@playwright/test").Page, title: string) {
-  const owner = uniqueEmail("own");
-  await register(page, owner);
-  await verifyEmail(page, owner);
-  const id = await createSubmittedCampaign(page, title);
-  await logout(page);
-  await login(page, MOD.email, MOD.password);
-  await page.goto(`/en/moderation/${id}`);
-  await page.getByLabel(/Verification checks performed/).fill("Evidence reviewed");
-  await page.getByLabel(/Reason \/ notes/).fill("ok");
-  await page.getByRole("button", { name: "Approve Campaign" }).click();
-  await expect(page.getByText("Decision recorded.")).toBeVisible();
-  await logout(page);
-  await login(page, owner);
-  await page.goto(`/en/dashboard/campaigns/${id}`);
-  await page.getByRole("button", { name: "Launch Campaign" }).click();
-  await expect(page.getByText("Active").first()).toBeVisible();
-  return { id, owner };
-}
+import { activeCampaign, login, logout, register, uniqueEmail } from "./helpers";
 
 test("sandbox contribution: confirm, receipt, history, totals, labels, owner restriction", async ({ page, browser }) => {
   const title = "Contribution campaign " + Date.now();

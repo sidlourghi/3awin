@@ -11,9 +11,14 @@ Sandbox contributions (simulation only, idempotent, server-side totals) are impl
 Not yet implemented: dashboards, legal pages, frontend integration with the API, Playwright E2E.
 Legal documents and compliance research are **drafts requiring review by qualified Algerian counsel**. Nothing here is a compliance claim.
 
+## Status update
+Implemented and tested end to end (Playwright 36/36, backend 94 on PostgreSQL): API-integrated Next.js frontend (ar/fr/en, RTL), registration/verification/reset, campaign creation + private evidence + submission, moderator review UI with audit trail, sandbox contributions with receipts/history, campaign updates, notifications, abuse reports, privacy settings (consent records, data export/requests), cookie consent, legal **drafts** in 3 languages, production configuration (health checks, Docker, Caddy — **Docker files untested here**; nothing deployed).
+Not done: real payments (blocked by design), legal review, SMTP/real email, image uploads for campaigns, admin dashboard beyond Django admin, 2FA, automated retention/deletion, manual screen-reader audit, Hallmark review (tool not available).
+
 ## Layout
 - `backend/` — Django + DRF (`/api/v1/`), PostgreSQL target (SQLite fallback for local tests only)
-- `src/` — existing Next.js frontend (to move to `frontend/`); `supabase/` and `docker/` are a superseded prototype (see `docs/audits/CLEANUP_REPORT.md`)
+- `frontend/` — Next.js + TypeScript + Tailwind + next-intl; `npm run dev|build|typecheck|lint|test|e2e`
+- `deploy/` — production compose/Caddy templates; `supabase/` and `docker/` are a superseded prototype kept until reviewed (see `docs/audits/CLEANUP_REPORT.md`)
 - `docs/` — architecture, security, testing, roadmap, decisions, audits
 
 ## Backend quick start

@@ -18,6 +18,7 @@
     "explore": "Explore",
     "how": "How it works",
     "dashboard": "My dashboard",
+    "notifications": "Notifications",
     "moderation": "Moderation",
     "login": "Log in",
     "register": "Create account",
@@ -291,6 +292,47 @@
     "version": "Version 0.1 (draft) · Effective date: [EFFECTIVE_DATE]",
     "reviewNote": "Open legal questions for counsel are tracked in docs/LEGAL_COMPLIANCE_RESEARCH.md and docs/legal/legal-review-checklist.md.",
     "index": "Legal information"
+  },
+  "updates": {
+    "title": "Updates from the campaign owner",
+    "none": "No updates yet.",
+    "post": "Post Update",
+    "titleLabel": "Update title",
+    "body": "What changed?",
+    "posted": "Update published. Contributors are notified."
+  },
+  "notif": {
+    "title": "Notifications",
+    "none": "No notifications.",
+    "markRead": "Mark all as read",
+    "unread": "{count} unread",
+    "campaign_approve": "Your campaign was approved.",
+    "campaign_reject": "Your campaign was rejected.",
+    "campaign_request_changes": "Changes were requested on your campaign.",
+    "campaign_suspend": "Your campaign was suspended.",
+    "campaign_update": "A campaign you supported posted an update."
+  },
+  "report": {
+    "button": "Report Campaign",
+    "title": "Report this campaign",
+    "reason": "Reason",
+    "details": "Details (optional)",
+    "send": "Send report",
+    "sent": "Thank you. A moderator will review your report.",
+    "fraud": "Suspected fraud",
+    "false_info": "False or misleading information",
+    "illegal": "Illegal or prohibited content",
+    "copyright": "Copyright / image rights",
+    "other": "Other",
+    "loginFirst": "Log in to report a campaign.",
+    "queue": "Reports",
+    "noneOpen": "No open reports.",
+    "action": "Mark actioned",
+    "dismiss": "Dismiss"
+  },
+  "share": {
+    "button": "Share",
+    "copied": "Link copied"
   },
   "notfound": {
     "title": "Page not found"

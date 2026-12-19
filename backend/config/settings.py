@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.verification",
     "apps.contributions",
     "apps.privacy",
+    "apps.engagement",
 ]
 
 MIDDLEWARE = [

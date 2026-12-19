@@ -1,6 +1,7 @@
 "use client";
 import { useTranslations, useLocale } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { useAuth } from "@/lib/useAuth";
@@ -15,10 +16,12 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
+  useEffect(() => { if (me) api<{ unread: number }>("me/notifications/").then((r) => setUnread(r.unread)).catch(() => undefined); else setUnread(0); }, [me, pathname]);
   const links = [
     { href: "/campaigns", label: t("explore") },
     { href: "/how-it-works", label: t("how") },
-    ...(me ? [{ href: "/dashboard", label: t("dashboard") }] : []),
+    ...(me ? [{ href: "/dashboard", label: t("dashboard") }, { href: "/notifications", label: unread > 0 ? `${t("notifications")} (${unread})` : t("notifications") }] : []),
     ...(me && me.role !== "user" ? [{ href: "/moderation", label: t("moderation") }] : []),
   ];
   const linkCls = "rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-soft";

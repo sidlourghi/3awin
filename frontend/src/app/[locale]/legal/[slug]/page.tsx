@@ -4,6 +4,8 @@ import legal from "@/content/legal.json";
 import { Alert } from "@/components/ui";
 import { LinkButton } from "@/components/ui";
 
+export const dynamicParams = false;
+
 type Doc = { title: string; sections: { h: string; p: string }[] };
 const docs = legal as unknown as Record<string, Record<string, Doc>>;
 

@@ -18,6 +18,7 @@
     "explore": "Explorer",
     "how": "Comment ça marche",
     "dashboard": "Mon espace",
+    "notifications": "Notifications",
     "moderation": "Modération",
     "login": "Connexion",
     "register": "Créer un compte",
@@ -291,6 +292,47 @@
     "version": "Version 0.1 (brouillon) · Date d'effet : [EFFECTIVE_DATE]",
     "reviewNote": "Les questions juridiques ouvertes sont suivies dans docs/LEGAL_COMPLIANCE_RESEARCH.md et docs/legal/legal-review-checklist.md.",
     "index": "Informations légales"
+  },
+  "updates": {
+    "title": "Actualités du porteur de campagne",
+    "none": "Aucune actualité pour le moment.",
+    "post": "Publier une actualité",
+    "titleLabel": "Titre de l'actualité",
+    "body": "Quoi de neuf ?",
+    "posted": "Actualité publiée. Les contributeurs sont notifiés."
+  },
+  "notif": {
+    "title": "Notifications",
+    "none": "Aucune notification.",
+    "markRead": "Tout marquer comme lu",
+    "unread": "{count} non lues",
+    "campaign_approve": "Votre campagne a été approuvée.",
+    "campaign_reject": "Votre campagne a été rejetée.",
+    "campaign_request_changes": "Des modifications sont demandées sur votre campagne.",
+    "campaign_suspend": "Votre campagne a été suspendue.",
+    "campaign_update": "Une campagne que vous avez soutenue a publié une actualité."
+  },
+  "report": {
+    "button": "Signaler la campagne",
+    "title": "Signaler cette campagne",
+    "reason": "Motif",
+    "details": "Précisions (facultatif)",
+    "send": "Envoyer le signalement",
+    "sent": "Merci. Un modérateur examinera votre signalement.",
+    "fraud": "Fraude présumée",
+    "false_info": "Informations fausses ou trompeuses",
+    "illegal": "Contenu illégal ou interdit",
+    "copyright": "Droit d'auteur / droit à l'image",
+    "other": "Autre",
+    "loginFirst": "Connectez-vous pour signaler une campagne.",
+    "queue": "Signalements",
+    "noneOpen": "Aucun signalement ouvert.",
+    "action": "Marquer comme traité",
+    "dismiss": "Rejeter"
+  },
+  "share": {
+    "button": "Partager",
+    "copied": "Lien copié"
   },
   "notfound": {
     "title": "Page introuvable"

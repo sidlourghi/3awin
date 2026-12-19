@@ -5,6 +5,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { Alert, Badge, Button, Card, ErrorAlert, Skeleton, statusTone } from "@/components/ui";
 import { CampaignForm } from "@/components/campaign/CampaignForm";
 import { EvidencePanel } from "@/components/campaign/EvidencePanel";
+import { PostUpdate } from "@/components/campaign/CampaignExtras";
 import { api, type Campaign } from "@/lib/api";
 import { useAuth } from "@/lib/useAuth";
 import { useRequireLogin } from "@/lib/hooks";
@@ -37,6 +38,7 @@ export default function ManageCampaign({ params }: { params: Promise<{ id: strin
         <Card><h2 className="font-bold">{t("reviewHistory")}</h2><ul className="mt-2 space-y-2 text-sm">{c.reviews.map((r, i) => <li key={i}><Badge tone="info">{r.decision}</Badge> {r.notes}</li>)}</ul></Card>)}
       {["active", "approved"].includes(c.status) && <Link className="font-semibold text-primary underline" href={`/campaigns/${c.public_id}`}>{c.title}</Link>}
       {editable ? <Card><CampaignForm initial={c} submitLabel={tc("save")} onSaved={setC} /></Card> : <Alert tone="info">{t("locked")}</Alert>}
+      {c.status === "active" && <PostUpdate campaignId={c.public_id} onPosted={() => undefined} />}
       <EvidencePanel key={docVersion} campaignId={c.public_id} editable={editable} />
       <div className="flex flex-wrap gap-2">
         {editable && <Button onClick={() => action("submit")}>{t("submit")}</Button>}

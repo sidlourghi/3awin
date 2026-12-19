@@ -1,15 +1,19 @@
 # Implementation roadmap
 
-| Phase | Status | Evidence |
-|---|---|---|
-| 0 Audit | ✅ | `docs/audits/` (no deletions made) |
-| 1 Architecture | 🟡 | `docs/ARCHITECTURE.md`; PRD, DB schema, legal research docs pending |
-| 2 Backend foundation | 🟡 | Django project, migrations, settings; PostgreSQL unverified |
-| 3 Authentication | 🟡 | + email verification and password reset (console email backend; SMTP not configured) |
-| 4 Campaigns | 🟡 | CRUD, lifecycle, public list/filters; images/updates pending |
-| 5 Verification | 🟡 | review service + checks list; private document upload/download done; moderator document-review UI pending |
-| 6 Sandbox contributions | 🟡 | provider interface, sandbox provider, idempotent lifecycle, totals, receipts; frontend + PostgreSQL concurrency run pending |
-| 7-12 | ⬜ | not started |
+Legend: ✅ implemented and tested · 🟡 partial · ⬜ not started · ⛔ blocked
 
-## Phase report (session 1)
-Implemented: see README. Tests: 23 passed (SQLite). Commit/push: **not done — Git identity unset** (see audit).
+| Phase | Status | Evidence / gaps |
+|---|---|---|
+| 0 Audit | ✅ | `docs/audits/` |
+| 1 Architecture | ✅ | ARCHITECTURE, PRD, DATABASE_SCHEMA, THREAT_MODEL, DATA_INVENTORY |
+| 2 Backend foundation | ✅ | Django/DRF, migrations, PostgreSQL 16.2 verified |
+| 3 Authentication | 🟡 | register/login/verify/reset/profile/deletion request ✅; SMTP not configured, no 2FA |
+| 4 Campaigns | 🟡 | CRUD, lifecycle, filters, updates ✅; campaign images ⬜ |
+| 5 Verification | ✅ | private evidence, moderator review, checks list, audit |
+| 6 Sandbox contributions | ✅ | idempotent, server totals, receipts; real payments ⛔ by design |
+| 7 Dashboards & communication | 🟡 | user dashboard, moderation UI, notifications ✅; admin dashboard = Django admin only; no email notifications |
+| 8 Privacy & legal | 🟡 | consent, requests, export, cookie banner, drafts in ar/fr/en ✅; **legal review ⛔ external**; retention job ⬜ |
+| 9 Accessibility & design | 🟡 | axe scans clean, keyboard, RTL; manual SR audit + Hallmark review ⬜ |
+| 10 Security review | 🟡 | tests for IDOR/escalation/throttle/uploads; no external pen test, no dependency audit run |
+| 11 Testing | ✅ | backend 92(+2 PG-only), E2E 36, vitest 9 |
+| 12 Deployment preparation | 🟡 | Docker/compose/Caddy/health/backups docs written; **Docker never built here**, nothing deployed |

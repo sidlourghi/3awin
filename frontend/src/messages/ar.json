@@ -18,6 +18,7 @@
     "explore": "استكشف",
     "how": "كيف يعمل",
     "dashboard": "لوحتي",
+    "notifications": "الإشعارات",
     "moderation": "الإشراف",
     "login": "تسجيل الدخول",
     "register": "إنشاء حساب",
@@ -291,6 +292,47 @@
     "version": "الإصدار 0.1 (مسودة) · تاريخ السريان: [EFFECTIVE_DATE]",
     "reviewNote": "تُتابَع الأسئلة القانونية المفتوحة في docs/LEGAL_COMPLIANCE_RESEARCH.md و docs/legal/legal-review-checklist.md.",
     "index": "المعلومات القانونية"
+  },
+  "updates": {
+    "title": "تحديثات صاحب الحملة",
+    "none": "لا توجد تحديثات بعد.",
+    "post": "نشر تحديث",
+    "titleLabel": "عنوان التحديث",
+    "body": "ما الجديد؟",
+    "posted": "تم نشر التحديث وإشعار المساهمين."
+  },
+  "notif": {
+    "title": "الإشعارات",
+    "none": "لا توجد إشعارات.",
+    "markRead": "تعليم الكل كمقروء",
+    "unread": "{count} غير مقروءة",
+    "campaign_approve": "تم اعتماد حملتك.",
+    "campaign_reject": "تم رفض حملتك.",
+    "campaign_request_changes": "طُلبت تعديلات على حملتك.",
+    "campaign_suspend": "تم إيقاف حملتك.",
+    "campaign_update": "نشرت حملة ساهمت فيها تحديثًا."
+  },
+  "report": {
+    "button": "الإبلاغ عن الحملة",
+    "title": "الإبلاغ عن هذه الحملة",
+    "reason": "السبب",
+    "details": "تفاصيل (اختياري)",
+    "send": "إرسال البلاغ",
+    "sent": "شكرًا. سيراجع مشرف بلاغك.",
+    "fraud": "اشتباه بالاحتيال",
+    "false_info": "معلومات كاذبة أو مضللة",
+    "illegal": "محتوى غير قانوني أو محظور",
+    "copyright": "حقوق المؤلف / الصور",
+    "other": "أخرى",
+    "loginFirst": "سجّل الدخول للإبلاغ عن حملة.",
+    "queue": "البلاغات",
+    "noneOpen": "لا توجد بلاغات مفتوحة.",
+    "action": "تم اتخاذ إجراء",
+    "dismiss": "تجاهل"
+  },
+  "share": {
+    "button": "مشاركة",
+    "copied": "تم نسخ الرابط"
   },
   "notfound": {
     "title": "الصفحة غير موجودة"
