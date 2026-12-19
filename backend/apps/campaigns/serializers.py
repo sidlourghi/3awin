@@ -73,3 +73,34 @@ class CampaignOwnerSerializer(CampaignWriteSerializer):
 class ReviewInputSerializer(serializers.Serializer):
     notes = serializers.CharField()
     checks_performed = serializers.ListField(child=serializers.CharField(max_length=100), required=False)
+
+
+class ModerationCampaignSerializer(serializers.ModelSerializer):
+    """Staff view: owner contact, full review history and the audit trail. Never includes file paths."""
+
+    category = serializers.SlugRelatedField(slug_field="slug", read_only=True)
+    owner = serializers.SerializerMethodField()
+    reviews = serializers.SerializerMethodField()
+    documents = serializers.SerializerMethodField()
+    audit_trail = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Campaign
+        fields = ["public_id", "title", "summary", "description", "category", "wilaya_code", "goal_amount", "currency",
+                  "status", "no_equity_acknowledged", "created_at", "submitted_at", "owner", "reviews", "documents", "audit_trail"]
+
+    def get_owner(self, obj):
+        return {"public_id": str(obj.owner.public_id), "full_name": obj.owner.full_name, "email": obj.owner.email}
+
+    def get_reviews(self, obj):
+        return [{"decision": r.decision, "notes": r.notes, "checks_performed": r.checks_performed,
+                 "reviewer": r.reviewer.email, "created_at": r.created_at} for r in obj.reviews.select_related("reviewer")]
+
+    def get_documents(self, obj):
+        from apps.verification.serializers import DocumentSerializer
+        return DocumentSerializer(obj.documents.all(), many=True).data
+
+    def get_audit_trail(self, obj):
+        from apps.audit.models import AuditLog
+        rows = AuditLog.objects.filter(target_type="Campaign", target_id=str(obj.public_id)).select_related("actor")[:100]
+        return [{"action": a.action, "actor": a.actor.email if a.actor else None, "created_at": a.created_at} for a in rows]

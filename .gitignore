@@ -49,3 +49,8 @@ backend/media/
 backend/private_media/
 *.sqlite3
 .pytest_cache/
+backend/sent_emails/
+frontend/.next/
+frontend/playwright-report/
+frontend/test-results/
+frontend/e2e/.tmp/

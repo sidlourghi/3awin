@@ -10,7 +10,7 @@ from rest_framework.views import APIView
 from . import services
 from .models import Campaign, Category, Status
 from .permissions import IsModerator
-from .serializers import (CampaignOwnerSerializer, CampaignPublicSerializer, CategorySerializer,
+from .serializers import (CampaignOwnerSerializer, ModerationCampaignSerializer, CampaignPublicSerializer, CategorySerializer,
                           ReviewInputSerializer)
 
 
@@ -103,11 +103,41 @@ class LaunchView(_OwnerAction):
 
 
 class ReviewQueue(ListAPIView):
+    """Pending review by default; `?status=` lists any status (campaign status management view)."""
+
     permission_classes = [IsModerator]
-    serializer_class = CampaignOwnerSerializer
+    serializer_class = ModerationCampaignSerializer
 
     def get_queryset(self):
-        return Campaign.objects.filter(status=Status.PENDING_REVIEW).order_by("submitted_at")
+        st = self.request.query_params.get("status", Status.PENDING_REVIEW)
+        qs = Campaign.objects.select_related("owner", "category")
+        if st != "all":
+            if st not in Status.values:
+                raise ValidationError({"status": "Unknown status."})
+            qs = qs.filter(status=st)
+        return qs.order_by("submitted_at", "created_at")
+
+
+class ModerationDetail(RetrieveAPIView):
+    permission_classes = [IsModerator]
+    serializer_class = ModerationCampaignSerializer
+    lookup_field = "public_id"
+    queryset = Campaign.objects.select_related("owner", "category")
+
+    def retrieve(self, request, *args, **kwargs):
+        from apps.audit.models import record
+        resp = super().retrieve(request, *args, **kwargs)
+        record(request.user, "campaign.reviewed_detail_viewed", self.get_object())
+        return resp
+
+
+class ModerationDocuments(APIView):
+    permission_classes = [IsModerator]
+
+    def get(self, request, public_id):
+        from apps.verification.serializers import DocumentSerializer
+        c = get_object_or_404(Campaign, public_id=public_id)
+        return Response(DocumentSerializer(c.documents.all(), many=True).data)
 
 
 class _ModeratorAction(APIView):
