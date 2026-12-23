@@ -7,7 +7,7 @@ node_modules/
 backups/
 *.dump
 secrets/
-# Claude Code
+# Local development configuration
 .claude/
 .claude.json
 CLAUDE.md
@@ -37,8 +37,3 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
-# Claude Code
-.claude/
-.claude.json
-CLAUDE.md
-**/CLAUDE.md

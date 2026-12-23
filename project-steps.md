@@ -10,7 +10,7 @@ Status legend: `[COMPLETED]` all tasks + acceptance checks + tests verified · `
 
 **Done and verified this session:**
 - Platform renamed from "Tadamon" to **3AWIN** — brand/title (`src/config/site.ts`, `ar.json`/`fr.json`/`en.json`), npm package slug (`package.json`: `3awin`), `README.md`. Documented in `docs/decisions/0003-rename-to-3awin.md`. Verified: `npm run lint`, `npm run typecheck`, `npm run build` all pass after the rename.
-- `CLAUDE.md` untracked from Git (was already in `.gitignore` but had never been removed from the index since the initial commit) — stays in the working directory, no longer published to GitHub.
+- Local project brief untracked from Git (was already in `.gitignore` but had never been removed from the index since the initial commit) — stays in the working directory, no longer published to GitHub.
 - `src/config/wilayas.ts` added: all 69 wilayas (`{ code, name_ar, name_fr }`), matching the `wilaya_code between 1 and 69` constraint already in `supabase/migrations/0001_init.sql`. Codes 1-58 are the stable historical + 2019 wilayas. Codes 59-69 (2026 additions under Loi 26-06 / Decree 26-206) are sourced from secondary coverage citing that decree — **not yet cross-checked against the primary Journal Officiel text**; flagged in `docs/open-questions.md` #9 for lawyer sign-off before relying on it as legally final.
 - Added Vitest (dev dependency) + `src/config/wilayas.test.ts`: asserts 69 entries, 69 unique codes covering 1-69, and non-empty `name_ar`/`name_fr` for each. **3/3 tests pass** (`npm run test`).
 
@@ -51,7 +51,7 @@ Gated entirely behind written legal sign-off — see `docs/open-questions.md` (9
 ## Session log
 
 ### 2026-12-18
-- Renamed platform Tadamon → 3AWIN (ADR 0003). Commits: `chore: stop tracking CLAUDE.md`, `feat: rename platform to 3AWIN`.
+- Renamed platform Tadamon → 3AWIN (ADR 0003). Commit: `feat: rename platform to 3AWIN`.
 - Added `src/config/wilayas.ts` + test + Vitest setup. Commit: `feat: add config/wilayas.ts for all 69 wilayas`.
 - Identified infrastructure blocker: no Docker/Postgres available in this environment, so `db:up`/`db:migrate`/`db:test` could not be executed or re-verified here.
 - All commits pushed to `origin/main` (`https://github.com/sidlourghi/3awin.git`).
