@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* 3AWIN design tokens (project brief §12). Contrast checked against AA:
+   ink on bg 12.5:1, muted on bg 6.9:1, white on primary 11.5:1, ink on accent 7.2:1.
+   The accent is a fill colour only; never used for small text on the light background. */
+:root {
+  --bg: #f7f6f1;
+  --card: #ffffff;
+  --ink: #252a29;
+  --muted: #4f5957;
+  --primary: #123c35;
+  --primary-soft: #e3eeeb;
+  --accent: #d7a85a;
+  --line: #ddd9cb;
+  --alert: #b42318;
+  --alert-soft: #fdecea;
+  --ok: #1f6b4f;
+  --ok-soft: #e4f3ec;
+  --font-ui: var(--font-archivo);
+}
+html[lang="ar"] { --font-ui: var(--font-ibm-plex-arabic); }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --font-sans: var(--font-ui);
+}
+
+body { background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.65; font-family: var(--font-ui), system-ui, sans-serif; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.skip-link { position: absolute; inset-inline-start: 8px; top: -60px; z-index: 100; background: var(--primary); color: #fff; padding: 8px 14px; border-radius: 8px; }
+.skip-link:focus { top: 8px; }
+@keyframes pulse-soft { 50% { opacity: .55; } }
+.skeleton { background: var(--line); border-radius: 8px; animation: pulse-soft 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

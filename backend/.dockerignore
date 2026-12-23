@@ -1,0 +1,9 @@
+.venv
+.env
+.env.*
+db.sqlite3
+private_media
+sent_emails
+staticfiles
+__pycache__
+.pytest_cache
