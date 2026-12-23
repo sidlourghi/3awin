@@ -10,4 +10,4 @@ Production readiness (phase 5): production settings refuse to start without Post
 
 Known gaps: uploads are not virus-scanned or image re-encoded; files are unencrypted at rest; no retention/deletion job yet; emails use the console backend until SMTP is configured; throttle cache is per-process (use Redis in production); `manage.py check --deploy` still reports HSTS subdomain/preload and secret-length warnings (environment-dependent); no dependency audit run; PostgreSQL untested; no full-history secret scan of the remote.
 
-Threat model, data inventory and retention docs: TODO (CLAUDE.md §9).
+Threat model, data inventory and retention docs: TODO (project brief §9).

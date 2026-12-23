@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* 3AWIN design tokens (CLAUDE.md §12). Contrast checked against AA:
+/* 3AWIN design tokens (project brief §12). Contrast checked against AA:
    ink on bg 12.5:1, muted on bg 6.9:1, white on primary 11.5:1, ink on accent 7.2:1.
    The accent is a fill colour only; never used for small text on the light background. */
 :root {

@@ -2,7 +2,7 @@
 
 **DRAFT — REQUIRES REVIEW BY QUALIFIED ALGERIAN LEGAL COUNSEL BEFORE PRODUCTION USE.**
 
-Nothing in this repository has been verified against official primary sources (Journal Officiel) by the development team. The texts below come from the owner's brief (CLAUDE.md §10) and from secondary notes in `docs/01-legal-guardrails.md` (itself marked "reported, secondary sources"). They are listed so counsel can verify them. **No legal conclusion is settled.**
+Nothing in this repository has been verified against official primary sources (Journal Officiel) by the development team. The texts below come from the owner's brief (§10) and from secondary notes in `docs/01-legal-guardrails.md` (itself marked "reported, secondary sources"). They are listed so counsel can verify them. **No legal conclusion is settled.**
 
 ## Confirmed requirements
 None confirmed by primary source.
